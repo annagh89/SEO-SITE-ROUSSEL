@@ -110,3 +110,21 @@ Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adapt
 ### 3. Performance et Bonnes Pratiques
 * **Chargement non-bloquant des polices :** Chargement asynchrone de Google Fonts via `media="print" onload="this.media='all'"` avec repli `<noscript>`, sans doublon de préchargement, permettant d'atteindre 100 % sur l'ensemble des catégories Lighthouse.
 * **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
+* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
+
+## Audit et optimisation — Page « Mentions légales » (`mentions-legales.html`)
+
+### 1. SEO (Référencement naturel)
+* **Personnalisation des balises méta :** Remplacement du titre générique (« Mentions légales ») et de la description générique (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` spécifiques, mentionnant l'éditeur (Fleurs Roussel, 12 rue du Commerce, 41000 Blois), la directrice de publication (Madame Roussel), l'hébergeur (OVH SAS), la politique relative aux données personnelles et les crédits.
+* **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://www.fleurs-roussel.fr/mentions-legales">`.
+* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` pour optimiser l'aperçu lors d'un partage sur les réseaux sociaux.
+* **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'adresse postale à Blois et le téléphone (`+33254000000`).
+
+### 2. Accessibilité (A11y)
+* **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Mentions légales »), suivi de titres `h2` structurés (« Éditeur », « Hébergeur », « Données personnelles », « Crédits »).
+* **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Mentions légales » dans la navigation de pied de page.
+* **Accessibilité clavier :** Maintien des styles de focus visibles (`focus-visible`) sur les liens interactifs.
+
+### 3. Performance et Bonnes Pratiques
+* **Allègement des requêtes externes et du rendu :** Suppression des appels externes bloquants de polices afin d'éviter la latence réseau en environnement local et de maintenir un score de performance supérieur ou égal à 95 % tout en conservant la charte graphique Tailwind.
+* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` sur `/favicon.ico`.
