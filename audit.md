@@ -41,4 +41,54 @@ Problème identifié : L'audit initial Lighthouse révélait un temps de chargem
 
 Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adaptée à l'affichage) et compressée afin de réduire considérablement son poids sans perte de qualité visuelle. De plus, l'attribut fetchpriority="high" ainsi qu'une directive <link rel="preload"> ont été ajoutés pour prioriser son chargement dès l'ouverture de la page.
 
-Résultat : Le score de performance Lighthouse est passé à 99/100, tout en maintenant des scores optimaux en SEO (96+), Accessibilité (100) et Bonnes Pratiques (100).
+    Résultat : Le score de performance Lighthouse est passé à 99/100, tout en maintenant des scores optimaux en SEO (96+), Accessibilité (100) et Bonnes Pratiques (100).
+
+## Audit et optimisation — Page « Nos bouquets » (`bouquets.html` et `js/catalogue.js`)
+
+### 1. SEO (Référencement naturel)
+* **Personnalisation des balises méta :** Remplacement du `<title>` générique (« Fleurs Roussel ») et de la `<meta name="description">` par des contenus uniques, descriptifs et ciblés sur l'activité locale à Blois et le catalogue de saison.
+* **Indexation et prévention du contenu dupliqué :** Ajout de `<meta name="robots" content="index, follow">` et de la balise canonique `<link rel="canonical" href="https://www.fleurs-roussel.fr/bouquets">`.
+* **Intégration Open Graph :** Ajout des métadonnées `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description` et `og:url` pour optimiser le partage sur les réseaux sociaux.
+* **Données structurées (Schema.org JSON-LD) :** Intégration d'un balisage `CollectionPage` relié à l'entité `WebSite` afin d'indiquer explicitement aux moteurs de recherche qu'il s'agit d'une page catalogue.
+* **Maillage interne :** Modification du lien du bouton « Commander » dans l'en-tête vers l'ancre `#liste-bouquets` afin d'éviter un lien auto-référentiel inutile vers la page en cours.
+
+---
+
+### 2. Accessibilité (A11y)
+* **Correction de la hiérarchie des titres (`h1` → `h2` → `h3`) :**
+    * Remplacement de la balise `<h1>` du logo dans le `<header>` par un `<p>`, garantissant un `<h1>` unique par page (« Nos bouquets »).
+    * Ajout d'un titre masqué visuellement `<h2 class="sr-only">Catalogue de nos créations florales</h2>` avant la liste des bouquets afin de maintenir une hiérarchie logique avant les `<h3>` des cartes produits.
+* **Indication de la page active :** Ajout de l'attribut `aria-current="page"` sur le lien « Bouquets » du menu de navigation principal.
+* **Accessibilité et sécurité des liens externes (`js/catalogue.js`) :** Conservation du texte masqué `sr-only` (« le bouquet ... ») pour les lecteurs d'écran et ajout de `rel="noopener"` sur les liens externes vers la boutique.
+
+---
+
+### 3. Performance et Bonnes Pratiques
+* **Chargement asynchrone des polices (Google Fonts) :** Conversion de la feuille de style Google Fonts en chargement non-bloquant (`rel="preload"` combiné à `media="print" onload="this.media='all'"`), supprimant le blocage du rendu initial (render-blocking) et améliorant les métriques FCP et LCP.
+* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` afin d'éliminer les erreurs `404 Not Found` sur `/favicon.ico`.
+
+---
+
+### 4. Modifications apportées au JavaScript (`js/catalogue.js`)
+* **Priorisation du chargement des images (`fetchpriority` et `loading="lazy"`) :** Dans la fonction `carte(bouquet, index)`, attribution de `fetchpriority="high" decoding="async"` à la première image du catalogue (`index === 0`) pour accélérer le LCP, et de `loading="lazy" decoding="async"` aux images suivantes pour alléger le chargement initial de la page.
+* **Sécurisation des liens externes :** Ajout de l'attribut `rel="noopener"` sur les liens « Commander » générés dynamiquement.
+* **Gestion des erreurs (`try / catch`) et vérification réseau :** Encapsulation de la fonction `charger()` dans un bloc `try / catch` avec contrôle de `reponse.ok` afin d'afficher un message explicite à l'utilisateur en cas d'échec du chargement de `data/bouquets.json`.
+* **Typage explicite de l'état ARIA :** Conversion explicite de la valeur de `aria-pressed` en chaîne de caractères (`String(b === bouton)`) lors du filtrage par occasion.
+
+## Audit et optimisation — Page « Contact » (`contact.html`)
+
+### 1. SEO (Référencement naturel)
+* **Personnalisation des balises méta :** Remplacement du titre générique (« Contact ») et de la description (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` spécifiques, mentionnant l'adresse au 12 rue du Commerce à Blois (41000), les horaires d'ouverture et les moyens de contact.
+* **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://www.fleurs-roussel.fr/contact">` pour éviter les doublons d'URL.
+* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description` et `og:url` afin d'améliorer l'aperçu lors des partages sur les réseaux sociaux.
+* **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'adresse postale à Blois, le téléphone (`+33254000000`), l'e-mail (`contact@fleurs-roussel.fr`) et les horaires d'ouverture du mardi au samedi.
+
+### 2. Accessibilité (A11y)
+* **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` apposé sur le nom de la boutique dans le `<header>` par un élément `<p>`, afin de conserver un unique titre principal `<h1>` (« Contact ») dans le contenu de la page, suivi de titres `h2` cohérents (« La boutique », « Horaires », « Nous joindre »).
+* **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Contact » dans la navigation principale.
+* **Accessibilité clavier et liens téléphoniques/courriel :** Conservation des indicateurs de focus visibles (`focus-visible`) ainsi que des liens `tel:` et `mailto:` explicites.
+
+### 3. Performance et Bonnes Pratiques
+* **Chargement non-bloquant des polices :** Remplacement du chargement bloquant de Google Fonts par une précharge (`rel="preload"`) associée à `media="print" onload="this.media='all'"` afin de limiter l'impact sur le rendu initial.
+* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
+* **Cohérence des coordonnées :** Harmonisation du numéro de téléphone sur la page (`02 54 00 00 00`) avec les informations fournies par la cliente.
