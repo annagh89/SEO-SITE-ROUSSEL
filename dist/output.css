@@ -241,6 +241,9 @@
     white-space: nowrap;
     border-width: 0;
   }
+  .relative {
+    position: relative;
+  }
   .static {
     position: static;
   }
@@ -249,6 +252,9 @@
   }
   .order-last {
     order: 9999;
+  }
+  .col-span-full {
+    grid-column: 1 / -1;
   }
   .container {
     width: 100%;

@@ -1,0 +1,32 @@
+# Prompts utilisés lors de l’audit et de l’optimisation — Fleurs Roussel
+
+## 1. Analyse d’une page à partir des preuves constatées
+**Contexte :** Constats relevés manuellement sur la page (Lighthouse, code source Ctrl+U, affichage sans JavaScript).
+**Prompt :**
+> À partir uniquement des constats suivants et du code HTML fourni, rédige une analyse structurée en français pour `audit.md` :
+> - Constats relevés : [insérer les chiffres Lighthouse et observations exactes]
+> - Règle : n’invente aucun problème non constaté ; classe les points à corriger par priorité (indexation / structure / métadonnées / performance).
+
+## 2. Correction d’une page (SEO, Accessibilité, Performance)
+**Contexte :** Page HTML du site Fleurs Roussel à Blois (`livraison.html`, `mentions-legales.html`, `ateliers.html`, etc.).
+**Prompt :**
+> Corrige cette page HTML en français pour atteindre au moins 95 en SEO sur Lighthouse tout en conservant le design, les couleurs et la mise en page existants, sans faire baisser l’Accessibilité ni la Performance :
+> - Rédige un `<title>` et une `<meta name="description">` uniques adaptés aux requêtes locales des clients à Blois.
+> - Assure un seul `<h1>` principal et une hiérarchie de titres cohérente (`h1` -> `h2`).
+> - Ajoute `aria-current="page"` sur le lien de la page active et vérifie que les liens sont explicites.
+> - Évite les requêtes externes bloquantes ou ralentissant le chargement local et conserve le favicon.
+
+## 3. Rédaction des textes à partir des notes de la cliente (`data/bouquets.json`)
+**Contexte :** Données et notes fournies par Madame Roussel pour les bouquets.
+**Prompt :**
+> À partir uniquement des informations présentes dans ces notes de la cliente, rédige en français les descriptions et les textes alternatifs (`alt`) des bouquets :
+> - N’ajoute aucune information, caractéristique, prix ou occasion qui ne figure pas dans les notes.
+> - Garde un style clair, naturel et fidèle à l’identité de Fleurs Roussel à Blois.
+> - Indique clairement si une information manque dans les notes plutôt que de la deviner.
+
+## 4. Compte rendu à la cliente sans jargon technique
+**Contexte :** Résumé des améliorations réalisées sur le site pour Madame Roussel.
+**Prompt :**
+> Rédige un message clair et bienveillant en français à destination de Madame Roussel pour lui expliquer ce qui a été amélioré sur son site afin d’aider ses clients à trouver sa boutique et ses services à Blois :
+> - N’utilise aucun jargon technique ni sigle (pas de SEO, HTML, JSON-LD, Lighthouse, crawl, cache, etc.).
+> - Mets en avant les bénéfices concrets pour la boutique et les clients.

@@ -144,3 +144,18 @@ Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adapt
 ### 3. Performance et Bonnes Pratiques
 * **Allègement des requêtes externes et du rendu :** Suppression des appels externes bloquants de polices afin d'éviter la latence réseau en environnement local et de maintenir un score de performance supérieur ou égal à 95 % tout en conservant la mise en page et la charte graphique Tailwind.
 * **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` sur `/favicon.ico`.
+  Madame Roussel,
+
+Nous avons terminé la revue complète et l'amélioration de votre site internet afin qu'il reflète fidèlement votre savoir-faire de fleuriste à Blois et qu'il soit plus facile à trouver et à lire pour vos clients.
+
+Voici ce que nous avons mis en place pour votre boutique :
+
+- **Être mieux visible à Blois et aux alentours :** les pages du site décrivent désormais clairement votre activité à Blois, vos bouquets selon les occasions, vos ateliers du samedi matin, la livraison à Blois et dans les communes voisines, ainsi que les informations pratiques de votre boutique.
+- **Permettre aux moteurs de recherche d'afficher votre site :** nous avons levé les blocages qui empêchaient l'affichage de vos pages dans les résultats de recherche et ajouté une carte complète du site ainsi qu'une fiche d'aperçu soignée lorsque quelqu'un partage un lien sur les réseaux sociaux.
+- **Faciliter la lecture et la réservation pour vos clients :** les titres de chaque page sont bien organisés, les images ont une description claire, les liens indiquent précisément où ils mènent, et votre numéro de téléphone (02 54 00 00 00) ainsi que vos horaires (du mardi au samedi, de 9 h 30 à 19 h, au 12 rue du Commerce) sont cohérents partout.
+- **Rendre les pages rapides à ouvrir :** l'image de la page d'accueil a été allégée sans perdre en qualité visuelle, et l'ensemble des pages s'ouvrent rapidement tout en conservant vos couleurs, votre ambiance et votre présentation habituelles.
+- **Vérifier les textes de vos bouquets :** les descriptions et présentations de vos créations ont été relues et mises à jour à partir de vos propres notes, en ne gardant que des informations exactes et prêtes à être lues par vos clients.
+
+Votre site est désormais prêt à accompagner votre boutique au quotidien et à renseigner vos clients en toute simplicité. N'hésitez pas si vous souhaitez ajuster un détail ou ajouter de nouvelles informations par la suite.
+
+Bien cordialement,
