@@ -35,3 +35,10 @@
 | **3 - Moyenne (Cohérence)** | `contact.html` | Numéro de téléphone erroné sur la page Contact par rapport au pied de page et au message de la cliente. | `contact.html` affiche `02 54 78 12 30` alors que le footer et la cliente indiquent `02 54 00 00 00` | Corriger le numéro dans `contact.html` pour afficher `02 54 00 00 00`. |
 | **4 - Enrichissement** | Toutes les pages HTML | Absence de balises Open Graph (`og:*`) pour le partage sur Facebook et de données structurées `Florist` (JSON-LD). | Code source `<head>` des 6 pages : aucune balise `og:` ni script `application/ld+json` | Ajouter les balises Open Graph sur toutes les pages et le JSON-LD `Florist` sur l'accueil. |
 
+Optimisation des performances (LCP) et des ressources visuelles :
+
+Problème identifié : L'audit initial Lighthouse révélait un temps de chargement très élevé du plus grand élément visible (Largest Contentful Paint à 21,6 s), causé par le poids excessif de l'image principale de la page d'accueil (images/accueil.jpg).
+
+Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adaptée à l'affichage) et compressée afin de réduire considérablement son poids sans perte de qualité visuelle. De plus, l'attribut fetchpriority="high" ainsi qu'une directive <link rel="preload"> ont été ajoutés pour prioriser son chargement dès l'ouverture de la page.
+
+Résultat : Le score de performance Lighthouse est passé à 99/100, tout en maintenant des scores optimaux en SEO (96+), Accessibilité (100) et Bonnes Pratiques (100).
