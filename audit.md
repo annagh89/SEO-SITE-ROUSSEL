@@ -128,3 +128,19 @@ Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adapt
 ### 3. Performance et Bonnes Pratiques
 * **Allègement des requêtes externes et du rendu :** Suppression des appels externes bloquants de polices afin d'éviter la latence réseau en environnement local et de maintenir un score de performance supérieur ou égal à 95 % tout en conservant la charte graphique Tailwind.
 * **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` sur `/favicon.ico`.
+* ## Audit et optimisation — Page « Ateliers » (`ateliers.html`)
+
+### 1. SEO (Référencement naturel)
+* **Personnalisation des balises méta :** Remplacement du titre générique (« Fleurs Roussel ») et de la description générique (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` ciblés sur les ateliers d'art floral à Blois (45 € par personne, 6 participants maximum, matériel fourni, un samedi par mois).
+* **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://www.fleurs-roussel.fr/ateliers">`.
+* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` afin d'améliorer l'aperçu lors d'un partage sur les réseaux sociaux.
+* **Données structurées (`Course` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Course` précisant l'atelier de composition florale, le prestataire (`Florist` à Blois, `12 rue du Commerce, 41000 Blois`, téléphone `+33254000000`) et l'offre tarifaire (`45` EUR).
+
+### 2. Accessibilité (A11y)
+* **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Ateliers »), suivi de titres `h2` structurés (« En pratique », « Réserver »).
+* **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Ateliers » dans la navigation principale.
+* **Cohérence des coordonnées et textes alternatifs :** Uniformisation du numéro de téléphone cliquable (`02 54 00 00 00` / `tel:+33254000000`), conservation d'un texte alternatif descriptif sur l'illustration (`images/atelier.svg`) et maintien des styles de focus visibles (`focus-visible`).
+
+### 3. Performance et Bonnes Pratiques
+* **Allègement des requêtes externes et du rendu :** Suppression des appels externes bloquants de polices afin d'éviter la latence réseau en environnement local et de maintenir un score de performance supérieur ou égal à 95 % tout en conservant la mise en page et la charte graphique Tailwind.
+* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` sur `/favicon.ico`.
