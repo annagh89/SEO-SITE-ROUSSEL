@@ -92,3 +92,21 @@ Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adapt
 * **Chargement non-bloquant des polices :** Remplacement du chargement bloquant de Google Fonts par une précharge (`rel="preload"`) associée à `media="print" onload="this.media='all'"` afin de limiter l'impact sur le rendu initial.
 * **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
 * **Cohérence des coordonnées :** Harmonisation du numéro de téléphone sur la page (`02 54 00 00 00`) avec les informations fournies par la cliente.
+
+* ## Audit et optimisation — Page « Livraison » (`livraison.html`)
+
+### 1. SEO (Référencement naturel)
+* **Personnalisation des balises méta :** Remplacement du titre générique (« Fleurs Roussel ») et de la description générique par un `<title>` et une `<meta name="description">` ciblés sur la livraison de fleurs à Blois et dans les communes voisines, précisant les zones desservies, les tarifs (6 € et 9 €) et les délais.
+* **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://www.fleurs-roussel.fr/livraison">`.
+* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` afin d'améliorer l'aperçu lors du partage sur les réseaux sociaux.
+* **Données structurées (`Service` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Service` précisant le prestataire (`Florist` à Blois), le téléphone (`+33254000000`) et les communes desservies (`areaServed`).
+* **Ancrage sémantique des liens :** Remplacement d'un lien générique (« cliquez ici ») par un libellé explicite (« contactez notre boutique ») pointant vers `/contact`.
+
+### 2. Accessibilité (A11y)
+* **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Livraison »), et conversion des titres `<h4>` du contenu en `<h2>` (« Zones et tarifs », « Délais », « Une autre commune ? ») pour respecter une hiérarchie continue.
+* **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Livraison » dans la navigation principale.
+* **Accessibilité clavier :** Conservation des indicateurs de focus visibles (`focus-visible`) sur les liens interactifs.
+
+### 3. Performance et Bonnes Pratiques
+* **Chargement non-bloquant des polices :** Chargement asynchrone de Google Fonts via `media="print" onload="this.media='all'"` avec repli `<noscript>`, sans doublon de préchargement, permettant d'atteindre 100 % sur l'ensemble des catégories Lighthouse.
+* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
