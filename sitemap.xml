@@ -1,1 +1,30 @@
-Sitemap: [https://fleurs-roussel.fr/sitemap.xml](https://fleurs-roussel.fr/sitemap.xml)
+
+
+        <?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <url>
+        <loc>https://fleurs-roussel.fr/</loc>
+    </url>
+
+    <url>
+        <loc>https://fleurs-roussel.fr/bouquets.html</loc>
+    </url>
+
+    <url>
+        <loc>https://fleurs-roussel.fr/ateliers.html</loc>
+    </url>
+
+    <url>
+        <loc>https://fleurs-roussel.fr/livraison.html</loc>
+    </url>
+
+    <url>
+        <loc>https://fleurs-roussel.fr/contact.html</loc>
+    </url>
+
+    <url>
+        <loc>https://fleurs-roussel.fr/mentions-legales.html</loc>
+    </url>
+
+</urlset>
