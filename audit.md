@@ -43,6 +43,24 @@ Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adapt
 
     Résultat : Le score de performance Lighthouse est passé à 99/100, tout en maintenant des scores optimaux en SEO (96+), Accessibilité (100) et Bonnes Pratiques (100).
 
+## Audit et optimisation — Page d'accueil (`index.html`)
+
+### 1. SEO (Référencement naturel)
+* **Levée des blocages d'indexation :** Suppression de la balise `<meta name="robots" content="noindex, nofollow">` héritée de la préproduction et correction de l'URL canonique vers `https://fleurs-roussel.fr/` (au lieu de `https://preprod.fleurs-roussel.fr/`).
+* **Personnalisation des balises méta :** Remplacement du `<title>` générique (« Accueil ») et de la `<meta name="description">` par des contenus uniques ciblés sur l'activité locale à Blois (« Fleurs Roussel – Artisan fleuriste à Blois depuis 1998 », adresse au 12 rue du Commerce, bouquets de saison, livraison le jour même et ateliers le samedi).
+* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:title`, `og:description`, `og:url` et `og:image` pour améliorer l'aperçu lors du partage sur les réseaux sociaux.
+* **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'activité, l'adresse postale à Blois (`12 rue du Commerce, 41000 Blois`), le téléphone (`+33254000000`) et les horaires d'ouverture (`Tu-Sa 09:30-19:00`).
+* **Ancrage sémantique des liens internes :** Remplacement des libellés génériques (« en savoir plus », « cliquez ici ») par des intitulés explicites (« Découvrir nos zones et tarifs de livraison » vers `/livraison` et « Réserver votre place à un atelier floral » vers `/ateliers`).
+
+### 2. Accessibilité (A11y)
+* **Hiérarchie des titres (`h1` → `h2` → `h3`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Des fleurs de saison, composées à la main »), suivi de titres `<h2>` (« Les bouquets de la semaine », « Pourquoi choisir Fleurs Roussel ? », « Composez votre bouquet en atelier ») et `<h3>`.
+* **Textes alternatifs des images :** Ajout d'un attribut `alt` descriptif sur l'image principale d'accueil (`images/accueil.webp`), conservation des descriptions pertinentes sur les bouquets et l'atelier, et maintien de `alt=""` sur les icônes décoratives.
+* **Liens explicites et focus clavier :** Conservation des mentions masquées `sr-only` (« le bouquet ... ») sur les boutons « Commander » et des indicateurs de focus visibles (`focus-visible`).
+
+### 3. Performance et Bonnes Pratiques
+* **Optimisation de l'image principale (LCP) :** Conversion et allègement du visuel principal en format WebP (`images/accueil.webp`) avec dimensions explicites (`width="600" height="450"`), ajout de `fetchpriority="high"` sur la balise `<img>` et préchargement via `<link rel="preload" as="image" href="images/accueil.webp" fetchpriority="high">` dans le `<head>`, permettant de faire passer le score de performance Lighthouse à 99/100.
+* **Chargement différé des images secondaires (`loading="lazy"`) :** Ajout de `loading="lazy"` sur les visuels situés sous la ligne de flottaison (cartes des bouquets de la semaine et photo de l'atelier).
+* **Chargement non-bloquant des polices :** Préchargement asynchrone de Google Fonts via `rel="preload"` combiné à `onload="this.onload=null;this.rel='stylesheet'"` avec repli `<noscript>`.
 ## Audit et optimisation — Page « Nos bouquets » (`bouquets.html` et `js/catalogue.js`)
 
 ### 1. SEO (Référencement naturel)
