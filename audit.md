@@ -46,31 +46,32 @@ Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adapt
 ## Audit et optimisation — Page d'accueil (`index.html`)
 
 ### 1. SEO (Référencement naturel)
-* **Levée des blocages d'indexation :** Suppression de la balise `<meta name="robots" content="noindex, nofollow">` héritée de la préproduction et correction de l'URL canonique vers `https://fleurs-roussel.fr/` (au lieu de `https://preprod.fleurs-roussel.fr/`).
-* **Personnalisation des balises méta :** Remplacement du `<title>` générique (« Accueil ») et de la `<meta name="description">` par des contenus uniques ciblés sur l'activité locale à Blois (« Fleurs Roussel – Artisan fleuriste à Blois depuis 1998 », adresse au 12 rue du Commerce, bouquets de saison, livraison le jour même et ateliers le samedi).
-* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:title`, `og:description`, `og:url` et `og:image` pour améliorer l'aperçu lors du partage sur les réseaux sociaux.
-* **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'activité, l'adresse postale à Blois (`12 rue du Commerce, 41000 Blois`), le téléphone (`+33254000000`) et les horaires d'ouverture (`Tu-Sa 09:30-19:00`).
-* **Ancrage sémantique des liens internes :** Remplacement des libellés génériques (« en savoir plus », « cliquez ici ») par des intitulés explicites (« Découvrir nos zones et tarifs de livraison » vers `/livraison` et « Réserver votre place à un atelier floral » vers `/ateliers`).
+- **Levée des blocages d'indexation :** Suppression de la balise `<meta name="robots" content="noindex, nofollow">` héritée de la préproduction et correction de l'URL canonique vers `https://fleurs-roussel.fr/` (au lieu de `https://preprod.fleurs-roussel.fr/`).
+- **Personnalisation des balises méta :** Remplacement du `<title>` générique (« Accueil ») et de la `<meta name="description">` par des contenus uniques ciblés sur l'activité locale à Blois (« Fleurs Roussel – Artisan fleuriste à Blois depuis 1998 », adresse au 12 rue du Commerce, bouquets de saison, livraison le jour même et ateliers le samedi).
+- **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:title`, `og:description`, `og:url` et `og:image` pour améliorer l'aperçu lors du partage sur les réseaux sociaux.
+- **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'activité, l'adresse postale à Blois (`12 rue du Commerce, 41000 Blois`), le téléphone (`+33254000000`) et les horaires d'ouverture (`Tu-Sa 09:30-19:00`).
+- **Ancrage sémantique des liens internes :** Remplacement des libellés génériques (« en savoir plus », « cliquez ici ») par des intitulés explicites (« Découvrir nos zones et tarifs de livraison » vers `/livraison` et « Réserver votre place à un atelier floral » vers `/ateliers`).
 
 ### 2. Accessibilité (A11y)
-* **Hiérarchie des titres (`h1` → `h2` → `h3`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Des fleurs de saison, composées à la main »), suivi de titres `<h2>` (« Les bouquets de la semaine », « Pourquoi choisir Fleurs Roussel ? », « Composez votre bouquet en atelier ») et `<h3>`.
-* **Textes alternatifs des images :** Ajout d'un attribut `alt` descriptif sur l'image principale d'accueil (`images/accueil.webp`), conservation des descriptions pertinentes sur les bouquets et l'atelier, et maintien de `alt=""` sur les icônes décoratives.
-* **Liens explicites et focus clavier :** Conservation des mentions masquées `sr-only` (« le bouquet ... ») sur les boutons « Commander » et des indicateurs de focus visibles (`focus-visible`).
+- **Hiérarchie des titres (`h1` → `h2` → `h3`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Des fleurs de saison, composées à la main »), suivi de titres `<h2>` (« Les bouquets de la semaine », « Pourquoi choisir Fleurs Roussel ? », « Composez votre bouquet en atelier ») et `<h3>`.
+- **Textes alternatifs des images :** Ajout d'un attribut `alt` descriptif sur l'image principale d'accueil (`images/accueil.webp`), conservation des descriptions pertinentes sur les bouquets et l'atelier, et maintien de `alt=""` sur les icônes décoratives.
+- **Liens explicites et focus clavier :** Conservation des mentions masquées `sr-only` (« le bouquet ... ») sur les boutons « Commander » et des indicateurs de focus visibles (`focus-visible`).
 
 ### 3. Performance et Bonnes Pratiques
-* **Optimisation de l'image principale (LCP) :** Conversion et allègement du visuel principal en format WebP (`images/accueil.webp`) avec dimensions explicites (`width="600" height="450"`), ajout de `fetchpriority="high"` sur la balise `<img>` et préchargement via `<link rel="preload" as="image" href="images/accueil.webp" fetchpriority="high">` dans le `<head>`, permettant de faire passer le score de performance Lighthouse à 99/100.
-* **Chargement différé des images secondaires (`loading="lazy"`) :** Ajout de `loading="lazy"` sur les visuels situés sous la ligne de flottaison (cartes des bouquets de la semaine et photo de l'atelier).
-* **Chargement non-bloquant des polices :** Préchargement asynchrone de Google Fonts via `rel="preload"` combiné à `onload="this.onload=null;this.rel='stylesheet'"` avec repli `<noscript>`.
+- **Optimisation de l'image principale (LCP) :** Conversion et allègement du visuel principal en format WebP (`images/accueil.webp`) avec dimensions explicites (`width="600" height="450"`), ajout de `fetchpriority="high"` sur la balise `<img>` et préchargement via `<link rel="preload" as="image" href="images/accueil.webp" fetchpriority="high">` dans le `<head>`, permettant de faire passer le score de performance Lighthouse à 99/100.
+- **Chargement différé des images secondaires (`loading="lazy"`) :** Ajout de `loading="lazy"` sur les visuels situés sous la ligne de flottaison (cartes des bouquets de la semaine et photo de l'atelier).
+- **Chargement non-bloquant des polices :** Préchargement asynchrone de Google Fonts via `rel="preload"` combiné à `onload="this.onload=null;this.rel='stylesheet'"` avec repli `<noscript>`.
+- **Derniers correctifs appliqués :** Harmonisation de l'URL canonique (`https://fleurs-roussel.fr/`), déclaration du favicon SVG (`images/logo-roussel.svg`) pour supprimer les erreurs 404 dans la console et validation finale sous Lighthouse (**99** Performance / **100** Accessibilité / **100** Bonnes Pratiques / **100** SEO).
 
 ## Audit et optimisation — Page « Nos bouquets » (`bouquets.html`, `js/catalogue.js` et `data/bouquets.json`)
 
 ### 1. SEO (Référencement naturel)
 - **Personnalisation des balises méta :** Remplacement du `<title>` générique (« Fleurs Roussel ») et de la `<meta name="description">` par des contenus uniques, descriptifs et ciblés sur l'activité locale à Blois et le catalogue de saison.
-- **Indexation et prévention du contenu dupliqué :** Ajout de `<meta name="robots" content="index, follow">` et de la balise canonique `<link rel="canonical" href="https://www.fleurs-roussel.fr/bouquets">`.
+- **Indexation et prévention du contenu dupliqué :** Ajout de `<meta name="robots" content="index, follow">` et de la balise canonique `<link rel="canonical" href="https://fleurs-roussel.fr/bouquets">`.
 - **Intégration Open Graph :** Ajout des métadonnées `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` pour optimiser le partage sur les réseaux sociaux.
 - **Données structurées (Schema.org JSON-LD) :** Intégration d'un balisage `CollectionPage` relié à l'entité `WebSite` afin d'indiquer explicitement aux moteurs de recherche qu'il s'agit d'une page catalogue.
 - **Maillage interne :** Modification du lien du bouton « Commander » dans l'en-tête vers l'ancre `#liste-bouquets` afin d'éviter un lien auto-référentiel inutile vers la page en cours.
-- **Enrichissement sémantique du catalogue (`data/bouquets.json`) :** Rédaction et complétion des descriptions détaillées et des attributs `alt` de chaque bouquet afin d'améliorer la pertinence lexicale et le référencement des images.
+- **Enrichissement sémantique du catalogue (`data/bouquets.json`) :** Rédaction et complétion des descriptions détaillées et des attributs `alt` de chaque bouquet (avec suppression définitive des notes internes) afin d'améliorer la pertinence lexicale et le référencement des images.
 
 ---
 
@@ -98,75 +99,82 @@ Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adapt
 
 ### 4. Robustesse JavaScript (`js/catalogue.js`)
 - **Gestion des erreurs (`try / catch`) et vérification réseau :** Encapsulation de la fonction `charger()` dans un bloc `try / catch` avec contrôle de `reponse.ok` afin d'afficher un message explicite à l'utilisateur en cas d'échec du chargement de `data/bouquets.json`.
+- **Derniers correctifs appliqués :** Uniformisation de l'URL canonique (`https://fleurs-roussel.fr/bouquets`) et validation finale des scores Lighthouse (**96+** Performance / **100** Accessibilité / **100** Bonnes Pratiques / **100** SEO).
+
 ## Audit et optimisation — Page « Contact » (`contact.html`)
 
 ### 1. SEO (Référencement naturel)
-* **Personnalisation des balises méta :** Remplacement du titre générique (« Contact ») et de la description (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` spécifiques, mentionnant l'adresse au 12 rue du Commerce à Blois (41000), les horaires d'ouverture et les moyens de contact.
-* **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://www.fleurs-roussel.fr/contact">` pour éviter les doublons d'URL.
-* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description` et `og:url` afin d'améliorer l'aperçu lors des partages sur les réseaux sociaux.
-* **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'adresse postale à Blois, le téléphone (`+33254000000`), l'e-mail (`contact@fleurs-roussel.fr`) et les horaires d'ouverture du mardi au samedi.
+- **Personnalisation des balises méta :** Remplacement du titre générique (« Contact ») et de la description (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` spécifiques, mentionnant l'adresse au 12 rue du Commerce à Blois (41000), les horaires d'ouverture et les moyens de contact.
+- **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://fleurs-roussel.fr/contact">` pour éviter les doublons d'URL.
+- **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description` et `og:url` afin d'améliorer l'aperçu lors des partages sur les réseaux sociaux.
+- **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'adresse postale à Blois, le téléphone (`+33254000000`), l'e-mail (`contact@fleurs-roussel.fr`) et les horaires d'ouverture du mardi au samedi.
 
 ### 2. Accessibilité (A11y)
-* **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` apposé sur le nom de la boutique dans le `<header>` par un élément `<p>`, afin de conserver un unique titre principal `<h1>` (« Contact ») dans le contenu de la page, suivi de titres `h2` cohérents (« La boutique », « Horaires », « Nous joindre »).
-* **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Contact » dans la navigation principale.
-* **Accessibilité clavier et liens téléphoniques/courriel :** Conservation des indicateurs de focus visibles (`focus-visible`) ainsi que des liens `tel:` et `mailto:` explicites.
+- **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` apposé sur le nom de la boutique dans le `<header>` par un élément `<p>`, afin de conserver un unique titre principal `<h1>` (« Contact ») dans le contenu de la page, suivi de titres `<h2>` cohérents (« La boutique », « Horaires », « Nous joindre »).
+- **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Contact » dans la navigation principale.
+- **Accessibilité clavier et liens téléphoniques/courriel :** Conservation des indicateurs de focus visibles (`focus-visible`) ainsi que des liens `tel:` et `mailto:` explicites.
 
 ### 3. Performance et Bonnes Pratiques
-* **Chargement non-bloquant des polices :** Remplacement du chargement bloquant de Google Fonts par une précharge (`rel="preload"`) associée à `media="print" onload="this.media='all'"` afin de limiter l'impact sur le rendu initial.
-* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
-* **Cohérence des coordonnées :** Harmonisation du numéro de téléphone sur la page (`02 54 00 00 00`) avec les informations fournies par la cliente.
+- **Chargement non-bloquant des polices :** Remplacement du chargement bloquant de Google Fonts par une précharge (`rel="preload"`) associée à `media="print" onload="this.media='all'"` afin de limiter l'impact sur le rendu initial.
+- **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
+- **Cohérence des coordonnées :** Harmonisation du numéro de téléphone sur la page (`02 54 00 00 00`) avec les informations fournies par la cliente.
+- **Derniers correctifs appliqués :** Alignement de l'URL canonique (`https://fleurs-roussel.fr/contact`), vérification de la suppression définitive de l'ancien numéro (`02 54 78 12 30`) et validation finale à **100/100** sur les quatre catégories Lighthouse (**Performance : 100**, **Accessibility : 100**, **Best Practices : 100**, **SEO : 100**).
 
-* ## Audit et optimisation — Page « Livraison » (`livraison.html`)
+- ## Audit et optimisation — Page « Livraison » (`livraison.html`)
 
 ### 1. SEO (Référencement naturel)
-* **Personnalisation des balises méta :** Remplacement du titre générique (« Fleurs Roussel ») et de la description générique par un `<title>` et une `<meta name="description">` ciblés sur la livraison de fleurs à Blois et dans les communes voisines, précisant les zones desservies, les tarifs (6 € et 9 €) et les délais.
-* **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://www.fleurs-roussel.fr/livraison">`.
-* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` afin d'améliorer l'aperçu lors du partage sur les réseaux sociaux.
-* **Données structurées (`Service` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Service` précisant le prestataire (`Florist` à Blois), le téléphone (`+33254000000`) et les communes desservies (`areaServed`).
-* **Ancrage sémantique des liens :** Remplacement d'un lien générique (« cliquez ici ») par un libellé explicite (« contactez notre boutique ») pointant vers `/contact`.
+- **Personnalisation des balises méta :** Remplacement du titre générique (« Fleurs Roussel ») et de la description générique par un `<title>` et une `<meta name="description">` ciblés sur la livraison de fleurs à Blois et dans les communes voisines, précisant les zones desservies, les tarifs (6 € et 9 €) et les délais.
+- **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://fleurs-roussel.fr/livraison">`.
+- **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` afin d'améliorer l'aperçu lors du partage sur les réseaux sociaux.
+- **Données structurées (`Service` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Service` précisant le prestataire (`Florist` à Blois), le téléphone (`+33254000000`) et les communes desservies (`areaServed`).
+- **Ancrage sémantique des liens :** Remplacement d'un lien générique (« cliquez ici ») par un libellé explicite (« contactez notre boutique ») pointant vers `/contact`.
 
 ### 2. Accessibilité (A11y)
-* **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Livraison »), et conversion des titres `<h4>` du contenu en `<h2>` (« Zones et tarifs », « Délais », « Une autre commune ? ») pour respecter une hiérarchie continue.
-* **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Livraison » dans la navigation principale.
-* **Accessibilité clavier :** Conservation des indicateurs de focus visibles (`focus-visible`) sur les liens interactifs.
+- **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Livraison »), et conversion des titres `<h4>` du contenu en `<h2>` (« Zones et tarifs », « Délais », « Une autre commune ? ») pour respecter une hiérarchie continue.
+- **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Livraison » dans la navigation principale.
+- **Accessibilité clavier :** Conservation des indicateurs de focus visibles (`focus-visible`) sur les liens interactifs.
 
 ### 3. Performance et Bonnes Pratiques
-* **Chargement non-bloquant des polices :** Chargement asynchrone de Google Fonts via `media="print" onload="this.media='all'"` avec repli `<noscript>`, sans doublon de préchargement, permettant d'atteindre 100 % sur l'ensemble des catégories Lighthouse.
-* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
-* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
+- **Chargement non-bloquant des polices :** Chargement asynchrone de Google Fonts via `media="print" onload="this.media='all'"` avec repli `<noscript>`, sans doublon de préchargement, permettant d'atteindre 100 % sur l'ensemble des catégories Lighthouse.
+- **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` liées à `/favicon.ico`.
+- **Derniers correctifs appliqués :** Nettoyage des déclarations dupliquées dans le `<head>`, harmonisation de l'URL canonique (`https://fleurs-roussel.fr/livraison`) et validation finale à **100/100** sur l'ensemble des catégories Lighthouse (**Performance : 100**, **Accessibility : 100**, **Best Practices : 100**, **SEO : 100**).
 
 ## Audit et optimisation — Page « Mentions légales » (`mentions-legales.html`)
 
 ### 1. SEO (Référencement naturel)
-* **Personnalisation des balises méta :** Remplacement du titre générique (« Mentions légales ») et de la description générique (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` spécifiques, mentionnant l'éditeur (Fleurs Roussel, 12 rue du Commerce, 41000 Blois), la directrice de publication (Madame Roussel), l'hébergeur (OVH SAS), la politique relative aux données personnelles et les crédits.
-* **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://www.fleurs-roussel.fr/mentions-legales">`.
-* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` pour optimiser l'aperçu lors d'un partage sur les réseaux sociaux.
-* **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'adresse postale à Blois et le téléphone (`+33254000000`).
+- **Personnalisation des balises méta :** Remplacement du titre générique (« Mentions légales ») et de la description générique (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` spécifiques, mentionnant l'éditeur (Fleurs Roussel, 12 rue du Commerce, 41000 Blois), la directrice de publication (Madame Roussel), l'hébergeur (OVH SAS), la politique relative aux données personnelles et les crédits.
+- **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://fleurs-roussel.fr/mentions-legales">`.
+- **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` pour optimiser l'aperçu lors d'un partage sur les réseaux sociaux.
+- **Données structurées (`Florist` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Florist` précisant le nom, l'adresse postale à Blois et le téléphone (`+33254000000`).
 
 ### 2. Accessibilité (A11y)
-* **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Mentions légales »), suivi de titres `h2` structurés (« Éditeur », « Hébergeur », « Données personnelles », « Crédits »).
-* **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Mentions légales » dans la navigation de pied de page.
-* **Accessibilité clavier :** Maintien des styles de focus visibles (`focus-visible`) sur les liens interactifs.
+- **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Mentions légales »), suivi de titres `<h2>` structurés (« Éditeur », « Hébergeur », « Données personnelles », « Crédits »).
+- **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Mentions légales » dans la navigation de pied de page.
+- **Accessibilité clavier :** Maintien des styles de focus visibles (`focus-visible`) sur les liens interactifs.
 
 ### 3. Performance et Bonnes Pratiques
-* **Allègement des requêtes externes et du rendu :** Suppression des appels externes bloquants de polices afin d'éviter la latence réseau en environnement local et de maintenir un score de performance supérieur ou égal à 95 % tout en conservant la charte graphique Tailwind.
-* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` sur `/favicon.ico`.
-* ## Audit et optimisation — Page « Ateliers » (`ateliers.html`)
+- **Allègement des requêtes externes et du rendu :** Suppression des appels externes bloquants de polices afin d'éviter la latence réseau en environnement local et de maintenir un score de performance supérieur ou égal à 95 % tout en conservant la charte graphique Tailwind.
+- **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` sur `/favicon.ico`.
+- **Derniers correctifs appliqués :** Harmonisation de l'URL canonique (`https://fleurs-roussel.fr/mentions-legales`), vérification de la cohérence du numéro de téléphone (`02 54 00 00 00`) et validation finale à **100/100** sur les quatre catégories Lighthouse (**Performance : 100**, **Accessibility : 100**, **Best Practices : 100**, **SEO : 100**).
+
+- ## Audit et optimisation — Page « Ateliers » (`ateliers.html`)
 
 ### 1. SEO (Référencement naturel)
-* **Personnalisation des balises méta :** Remplacement du titre générique (« Fleurs Roussel ») et de la description générique (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` ciblés sur les ateliers d'art floral à Blois (45 € par personne, 6 participants maximum, matériel fourni, un samedi par mois).
-* **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://www.fleurs-roussel.fr/ateliers">`.
-* **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` afin d'améliorer l'aperçu lors d'un partage sur les réseaux sociaux.
-* **Données structurées (`Course` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Course` précisant l'atelier de composition florale, le prestataire (`Florist` à Blois, `12 rue du Commerce, 41000 Blois`, téléphone `+33254000000`) et l'offre tarifaire (`45` EUR).
+- **Personnalisation des balises méta :** Remplacement du titre générique (« Fleurs Roussel ») et de la description générique (« Bienvenue sur le site de Fleurs Roussel. ») par un `<title>` et une `<meta name="description">` ciblés sur les ateliers d'art floral à Blois (45 € par personne, 6 participants maximum, matériel fourni, un samedi par mois).
+- **Indexation et url canonique :** Ajout de `<meta name="robots" content="index, follow">` et de `<link rel="canonical" href="https://fleurs-roussel.fr/ateliers">`.
+- **Métadonnées Open Graph :** Ajout des balises `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` afin d'améliorer l'aperçu lors d'un partage sur les réseaux sociaux.
+- **Données structurées (`Course` / JSON-LD) :** Intégration d'un balisage Schema.org de type `Course` précisant l'atelier de composition florale, le prestataire (`Florist` à Blois, `12 rue du Commerce, 41000 Blois`, téléphone `+33254000000`) et l'offre tarifaire (`45` EUR).
 
 ### 2. Accessibilité (A11y)
-* **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Ateliers »), suivi de titres `h2` structurés (« En pratique », « Réserver »).
-* **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Ateliers » dans la navigation principale.
-* **Cohérence des coordonnées et textes alternatifs :** Uniformisation du numéro de téléphone cliquable (`02 54 00 00 00` / `tel:+33254000000`), conservation d'un texte alternatif descriptif sur l'illustration (`images/atelier.svg`) et maintien des styles de focus visibles (`focus-visible`).
+- **Hiérarchie des titres (`h1` → `h2`) :** Remplacement du `<h1>` du logo dans le `<header>` par un élément `<p>` afin de conserver un unique titre principal `<h1>` (« Ateliers »), suivi de titres `<h2>` structurés (« En pratique », « Réserver »).
+- **État de navigation actif :** Ajout de l'attribut `aria-current="page"` sur le lien « Ateliers » dans la navigation principale.
+- **Cohérence des coordonnées et textes alternatifs :** Uniformisation du numéro de téléphone cliquable (`02 54 00 00 00` / `tel:+33254000000`), conservation d'un texte alternatif descriptif sur l'illustration (`images/atelier.svg`) et maintien des styles de focus visibles (`focus-visible`).
 
 ### 3. Performance et Bonnes Pratiques
-* **Allègement des requêtes externes et du rendu :** Suppression des appels externes bloquants de polices afin d'éviter la latence réseau en environnement local et de maintenir un score de performance supérieur ou égal à 95 % tout en conservant la mise en page et la charte graphique Tailwind.
-* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` sur `/favicon.ico`.
+- **Allègement des requêtes externes et du rendu :** Suppression des appels externes bloquants de polices afin d'éviter la latence réseau en environnement local et de maintenir un score de performance supérieur ou égal à 95 % tout en conservant la mise en page et la charte graphique Tailwind.
+- **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` pour éviter les erreurs `404 Not Found` sur `/favicon.ico`.
+- **Derniers correctifs appliqués & validation Lighthouse (`ateliers_3.html`) :** Alignement de l'URL canonique (`https://fleurs-roussel.fr/ateliers`) et validation sur le dernier rapport Lighthouse : score de **100/100** sur toutes les catégories (**Performance : 100**, **Accessibility : 100**, **Best Practices : 100**, **SEO : 100**), avec un *First Contentful Paint* (FCP) à **0,9 s** (903,83 ms), un *Largest Contentful Paint* (LCP) à **1,1 s** (1128,83 ms), un *Speed Index* à **0,9 s**, et **0** *Total Blocking Time* / *CLS*.
+
   Madame Roussel,
 
 Nous avons terminé la revue complète et l'amélioration de votre site internet afin qu'il reflète fidèlement votre savoir-faire de fleuriste à Blois et qu'il soit plus facile à trouver et à lire pour vos clients.
