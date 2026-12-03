@@ -61,38 +61,43 @@ Actions correctives : L'image accueil.jpg a été redimensionnée (largeur adapt
 * **Optimisation de l'image principale (LCP) :** Conversion et allègement du visuel principal en format WebP (`images/accueil.webp`) avec dimensions explicites (`width="600" height="450"`), ajout de `fetchpriority="high"` sur la balise `<img>` et préchargement via `<link rel="preload" as="image" href="images/accueil.webp" fetchpriority="high">` dans le `<head>`, permettant de faire passer le score de performance Lighthouse à 99/100.
 * **Chargement différé des images secondaires (`loading="lazy"`) :** Ajout de `loading="lazy"` sur les visuels situés sous la ligne de flottaison (cartes des bouquets de la semaine et photo de l'atelier).
 * **Chargement non-bloquant des polices :** Préchargement asynchrone de Google Fonts via `rel="preload"` combiné à `onload="this.onload=null;this.rel='stylesheet'"` avec repli `<noscript>`.
-## Audit et optimisation — Page « Nos bouquets » (`bouquets.html` et `js/catalogue.js`)
+
+## Audit et optimisation — Page « Nos bouquets » (`bouquets.html`, `js/catalogue.js` et `data/bouquets.json`)
 
 ### 1. SEO (Référencement naturel)
-* **Personnalisation des balises méta :** Remplacement du `<title>` générique (« Fleurs Roussel ») et de la `<meta name="description">` par des contenus uniques, descriptifs et ciblés sur l'activité locale à Blois et le catalogue de saison.
-* **Indexation et prévention du contenu dupliqué :** Ajout de `<meta name="robots" content="index, follow">` et de la balise canonique `<link rel="canonical" href="https://www.fleurs-roussel.fr/bouquets">`.
-* **Intégration Open Graph :** Ajout des métadonnées `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description` et `og:url` pour optimiser le partage sur les réseaux sociaux.
-* **Données structurées (Schema.org JSON-LD) :** Intégration d'un balisage `CollectionPage` relié à l'entité `WebSite` afin d'indiquer explicitement aux moteurs de recherche qu'il s'agit d'une page catalogue.
-* **Maillage interne :** Modification du lien du bouton « Commander » dans l'en-tête vers l'ancre `#liste-bouquets` afin d'éviter un lien auto-référentiel inutile vers la page en cours.
+- **Personnalisation des balises méta :** Remplacement du `<title>` générique (« Fleurs Roussel ») et de la `<meta name="description">` par des contenus uniques, descriptifs et ciblés sur l'activité locale à Blois et le catalogue de saison.
+- **Indexation et prévention du contenu dupliqué :** Ajout de `<meta name="robots" content="index, follow">` et de la balise canonique `<link rel="canonical" href="https://www.fleurs-roussel.fr/bouquets">`.
+- **Intégration Open Graph :** Ajout des métadonnées `og:type`, `og:locale`, `og:site_name`, `og:title`, `og:description`, `og:url` et `og:image` pour optimiser le partage sur les réseaux sociaux.
+- **Données structurées (Schema.org JSON-LD) :** Intégration d'un balisage `CollectionPage` relié à l'entité `WebSite` afin d'indiquer explicitement aux moteurs de recherche qu'il s'agit d'une page catalogue.
+- **Maillage interne :** Modification du lien du bouton « Commander » dans l'en-tête vers l'ancre `#liste-bouquets` afin d'éviter un lien auto-référentiel inutile vers la page en cours.
+- **Enrichissement sémantique du catalogue (`data/bouquets.json`) :** Rédaction et complétion des descriptions détaillées et des attributs `alt` de chaque bouquet afin d'améliorer la pertinence lexicale et le référencement des images.
 
 ---
 
 ### 2. Accessibilité (A11y)
-* **Correction de la hiérarchie des titres (`h1` → `h2` → `h3`) :**
-    * Remplacement de la balise `<h1>` du logo dans le `<header>` par un `<p>`, garantissant un `<h1>` unique par page (« Nos bouquets »).
-    * Ajout d'un titre masqué visuellement `<h2 class="sr-only">Catalogue de nos créations florales</h2>` avant la liste des bouquets afin de maintenir une hiérarchie logique avant les `<h3>` des cartes produits.
-* **Indication de la page active :** Ajout de l'attribut `aria-current="page"` sur le lien « Bouquets » du menu de navigation principal.
-* **Accessibilité et sécurité des liens externes (`js/catalogue.js`) :** Conservation du texte masqué `sr-only` (« le bouquet ... ») pour les lecteurs d'écran et ajout de `rel="noopener"` sur les liens externes vers la boutique.
+- **Correction de la hiérarchie des titres (`h1` → `h2` → `h3`) :**
+  - Remplacement de la balise `<h1>` du logo dans le `<header>` par un `<p>`, garantissant un `<h1>` unique par page (« Nos bouquets »).
+  - Ajout d'un titre masqué visuellement `<h2 class="sr-only">Catalogue de nos créations florales</h2>` avant la liste des bouquets afin de maintenir une hiérarchie logique avant les `<h3>` des cartes produits.
+- **Indication de la page active :** Ajout de l'attribut `aria-current="page"` sur le lien « Bouquets » du menu de navigation principal.
+- **Accessibilité et sécurité des liens externes (`js/catalogue.js`) :** Conservation du texte masqué `sr-only` (« le bouquet ... ») pour les lecteurs d'écran et ajout de `rel="noopener"` sur les liens externes vers la boutique.
+- **Typage explicite de l'état ARIA :** Conversion explicite de la valeur de `aria-pressed` en chaîne de caractères (`String(b === bouton)`) lors du filtrage par occasion.
 
 ---
 
-### 3. Performance et Bonnes Pratiques
-* **Chargement asynchrone des polices (Google Fonts) :** Conversion de la feuille de style Google Fonts en chargement non-bloquant (`rel="preload"` combiné à `media="print" onload="this.media='all'"`), supprimant le blocage du rendu initial (render-blocking) et améliorant les métriques FCP et LCP.
-* **Déclaration du favicon :** Ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` afin d'éliminer les erreurs `404 Not Found` sur `/favicon.ico`.
+### 3. Performance et Stabilité Visuelle (Core Web Vitals)
+- **Élimination du Cumulative Layout Shift (CLS) :**
+  - Réservation de l'espace vertical dans le DOM avant le rendu dynamique (`min-h-[76px]` sur le `<header>`, `min-h-[44px]` sur `#filtres` et `min-h-[600px]` sur `#liste-bouquets`).
+  - Implémentation de cartes de chargement squelettes (`afficherSkeletons(6)`) respectant le ratio `aspect-4/3` (`480x360`) afin de supprimer tout décalage de mise en page lors du chargement asynchrone du JSON.
+- **Optimisation des images et formats modernes :**
+  - Conversion automatique des ressources vers le format `.webp` et ajout du préchargement (`rel="preload"`) sur `data/bouquets.json` et l'image principale (LCP).
+  - Priorisation du chargement dans `js/catalogue.js` : `fetchpriority="high" decoding="sync"` sur la première image (`index === 0`), `decoding="async"` sur les cartes visibles suivantes, et `loading="lazy" decoding="async"` sur le reste du catalogue.
+- **Chargement asynchrone des polices (Google Fonts) :** Conversion de la feuille de style Google Fonts en chargement non-bloquant (`media="print" onload="this.media='all'"`), supprimant le blocage du rendu initial (render-blocking) et améliorant les métriques FCP et LCP.
+- **Nettoyage du code et déclaration du favicon :** Suppression des blocs HTML dupliqués dans `bouquets.html` et ajout de `<link rel="icon" href="images/logo-roussel.svg" type="image/svg+xml">` dans le `<head>` afin d'éliminer les erreurs `404 Not Found` sur `/favicon.ico`.
 
 ---
 
-### 4. Modifications apportées au JavaScript (`js/catalogue.js`)
-* **Priorisation du chargement des images (`fetchpriority` et `loading="lazy"`) :** Dans la fonction `carte(bouquet, index)`, attribution de `fetchpriority="high" decoding="async"` à la première image du catalogue (`index === 0`) pour accélérer le LCP, et de `loading="lazy" decoding="async"` aux images suivantes pour alléger le chargement initial de la page.
-* **Sécurisation des liens externes :** Ajout de l'attribut `rel="noopener"` sur les liens « Commander » générés dynamiquement.
-* **Gestion des erreurs (`try / catch`) et vérification réseau :** Encapsulation de la fonction `charger()` dans un bloc `try / catch` avec contrôle de `reponse.ok` afin d'afficher un message explicite à l'utilisateur en cas d'échec du chargement de `data/bouquets.json`.
-* **Typage explicite de l'état ARIA :** Conversion explicite de la valeur de `aria-pressed` en chaîne de caractères (`String(b === bouton)`) lors du filtrage par occasion.
-
+### 4. Robustesse JavaScript (`js/catalogue.js`)
+- **Gestion des erreurs (`try / catch`) et vérification réseau :** Encapsulation de la fonction `charger()` dans un bloc `try / catch` avec contrôle de `reponse.ok` afin d'afficher un message explicite à l'utilisateur en cas d'échec du chargement de `data/bouquets.json`.
 ## Audit et optimisation — Page « Contact » (`contact.html`)
 
 ### 1. SEO (Référencement naturel)

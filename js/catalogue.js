@@ -10,20 +10,44 @@ function formaterPrix(prix) {
   return prix.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 }
 
+// 1. Կմախքային (Skeleton) քարտեր՝ նախքան JSON-ի բեռնվելը CLS-ը կանխելու համար
+function afficherSkeletons(nombre = 6) {
+  const skeletonCard = `
+    <li class="overflow-hidden rounded-2xl bg-creme shadow-sm animate-pulse" aria-hidden="true">
+      <div class="aspect-4/3 w-full bg-encre/10"></div>
+      <div class="p-6">
+        <div class="h-6 w-2/3 rounded bg-encre/10"></div>
+        <div class="mt-3 h-4 w-full rounded bg-encre/10"></div>
+        <div class="mt-2 h-4 w-4/5 rounded bg-encre/10"></div>
+        <div class="mt-6 flex items-center justify-between">
+          <div class="h-6 w-16 rounded bg-encre/10"></div>
+          <div class="h-5 w-24 rounded bg-encre/10"></div>
+        </div>
+      </div>
+    </li>`;
+  liste.innerHTML = Array(nombre).fill(skeletonCard).join('');
+}
+
 function carte(bouquet, index) {
-  const attributsImage = index === 0
-      ? 'fetchpriority="high" decoding="async"'
-      : 'loading="lazy" decoding="async"';
+  let attributsImage = 'loading="lazy" decoding="async"';
+  if (index === 0) {
+    attributsImage = 'fetchpriority="high" decoding="sync"';
+  } else if (index < 3) {
+    attributsImage = 'decoding="async"';
+  }
+
+  //
+  const imageWebp = bouquet.image.replace(/\.(jpg|jpeg|png)$/i, '.webp');
 
   return `
     <li class="overflow-hidden rounded-2xl bg-creme shadow-sm">
-      <img src="${bouquet.image}" alt="${bouquet.alt}" class="aspect-4/3 w-full object-cover" width="480" height="360" ${attributsImage}>
+      <img src="${imageWebp}" alt="${bouquet.alt}" class="aspect-4/3 w-full object-cover" width="480" height="360" ${attributsImage}>
       <div class="p-6">
         <h3 class="font-titre text-xl font-bold">${bouquet.nom}</h3>
         <p class="mt-2 text-sm text-encre/80">${bouquet.description}</p>
         <div class="mt-6 flex items-center justify-between">
           <p class="text-lg font-semibold text-bordeaux">${formaterPrix(bouquet.prix)}</p>
-          <a href="https://boutique.fleurs-roussel.fr/?bouquet=${bouquet.id}" rel="noopener" class="font-semibold text-framboise underline-offset-4 hover:underline">
+          <a href="https://boutique.fleurs-roussel.fr/?bouquet=${bouquet.id}" rel="noopener" class="font-semibold text-framboise underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-framboise">
             Commander<span class="sr-only"> le bouquet ${bouquet.nom}</span>
           </a>
         </div>
@@ -54,6 +78,9 @@ filtres.addEventListener('click', (evenement) => {
 });
 
 async function charger() {
+
+  afficherSkeletons(6);
+
   try {
     const reponse = await fetch('data/bouquets.json');
     if (!reponse.ok) throw new Error('Erreur de chargement du catalogue');

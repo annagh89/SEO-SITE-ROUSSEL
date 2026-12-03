@@ -16,11 +16,19 @@
   <meta property="og:title" content="Nos bouquets de saison | Fleurs Roussel">
   <meta property="og:description" content="Bouquets artisanaux composés à la main le jour de la livraison avec des fleurs de saison à Blois.">
   <meta property="og:url" content="https://www.fleurs-roussel.fr/bouquets">
+  <meta property="og:image" content="https://www.fleurs-roussel.fr/images/accueil.webp">
 
+  <!-- Preload տվյալների և առաջին նկարի համար -->
+  <link rel="preload" href="data/bouquets.json" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="images/bouquets/bouquet-du-marche.webp" as="image" fetchpriority="high">
+
+  <!-- Google Fonts (Non-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap"></noscript>
+
+  <!-- Tailwind / Հիմնական CSS -->
   <link rel="stylesheet" href="dist/output.css">
 
   <script type="application/ld+json">
@@ -40,7 +48,7 @@
 </head>
 <body class="bg-white text-encre antialiased">
 
-<header class="bg-creme">
+<header class="bg-creme min-h-[76px]">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 md:px-8">
     <a href="/" class="flex items-center gap-2">
       <img src="images/logo-roussel.svg" alt="" class="size-10" width="40" height="40">
@@ -61,7 +69,6 @@
 </header>
 
 <main>
-
   <section class="py-12 md:py-16">
     <div class="mx-auto max-w-6xl px-4 md:px-8">
       <h1 class="font-titre text-4xl font-bold md:text-5xl">Nos bouquets</h1>
@@ -70,13 +77,14 @@
       </p>
       <fieldset class="mt-8">
         <legend class="mb-2 font-semibold">Filtrer par occasion</legend>
-        <div id="filtres" class="flex flex-wrap gap-2"></div>
+        <!-- min-h-[44px] կանխում է ցատկը, երբ JS-ը ավելացնում է կոճակները -->
+        <div id="filtres" class="flex min-h-[44px] flex-wrap gap-2"></div>
       </fieldset>
       <h2 class="sr-only">Catalogue de nos créations florales</h2>
-      <ul id="liste-bouquets" class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"></ul>
+      <!-- min-h-[600px] պահում է տեղը նախքան քարտերի բեռնվելը -->
+      <ul id="liste-bouquets" class="mt-8 grid min-h-[600px] gap-8 sm:grid-cols-2 lg:grid-cols-3"></ul>
     </div>
   </section>
-
 </main>
 
 <footer class="bg-encre text-creme">
@@ -102,6 +110,7 @@
   </div>
   <p class="border-t border-creme/20 py-4 text-center text-xs text-creme/70">© Fleurs Roussel</p>
 </footer>
+
 <script type="module" src="js/catalogue.js"></script>
 </body>
 </html>
